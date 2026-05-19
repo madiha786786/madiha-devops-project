@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> 𝕄𝔸𝔻𝕀ℍ𝔸| Flask App 🚀</title>
+   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+        color: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    /* Main Card */
+    .container {
+        display: flex;
+        flex-direction: row;
+        max-width: 1100px;
+        width: 100%;
+        padding: 35px;
+        background: rgba(17, 24, 39, 0.9);
+        border: 1px solid rgba(56, 189, 248, 0.15);
+        backdrop-filter: blur(14px);
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* Profile Section */
+    .profile-photo {
+        flex: 0 0 220px;
+        margin-right: 35px;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .profile-photo img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #38bdf8;
+        box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+        transition: 0.3s ease;
+    }
+
+    .profile-photo img:hover {
+        transform: scale(1.03);
+    }
+
+    /* Content Section */
+    .content {
+        flex: 1;
+    }
+
+    .header h1 {
+        font-size: 2.4rem;
+        font-weight: 700;
+        color: #38bdf8;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+    }
+
+    .header p {
+        font-size: 1rem;
+        color: #94a3b8;
+        margin-bottom: 22px;
+    }
+
+    /* About Card */
+    .about {
+        margin-bottom: 24px;
+        padding: 18px 22px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .about h2 {
+        font-size: 1.4rem;
+        color: #38bdf8;
+        margin-bottom: 12px;
+    }
+
+    .about p {
+        font-size: 0.96rem;
+        color: #d1d5db;
+        line-height: 1.7;
+    }
+
+    /* Message Box */
+    .messages {
+        margin-bottom: 18px;
+        padding: 16px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(56, 189, 248, 0.18);
+        border-radius: 14px;
+        max-height: 240px;
+        overflow-y: auto;
+    }
+
+    .messages p {
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-left: 4px solid #38bdf8;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        color: #e5e7eb;
+        font-size: 0.95rem;
+        transition: 0.3s ease;
+    }
+
+    .messages p:hover {
+        background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Input Field */
+    input[type="text"] {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        background: rgba(255, 255, 255, 0.04);
+        color: #fff;
+        border-radius: 10px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        margin-bottom: 14px;
+    }
+
+    input[type="text"]:focus {
+        border-color: #38bdf8;
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+        outline: none;
+    }
+
+    /* Send Button */
+    input[type="submit"] {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #0ea5e9, #0284c7);
+        color: #ffffff;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(14, 165, 233, 0.35);
+    }
+
+    /* Scrollbar */
+    .messages::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .messages::-webkit-scrollbar-thumb {
+        background: #38bdf8;
+        border-radius: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 850px) {
+        .container {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-photo {
+            margin-right: 0;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Profile photo -->
+        <div class="profile-photo">
+            <img src="1.png" alt="Madiha Photo">
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <div class="header">
+                <h1>MadihaFatima | DevOps Enthusiast</h1>
+                <p>Aspiring DevOps Engineer | Docker • AWS • CI/CD • Linux</p>
+            </div>
+
+            <div class="about">
+                <h2>About Me</h2>
+                <p>Hi, I'm <b>Madiha</b> 👋, a student and aspiring Cloud & DevOps engineer.</p>
+                <p style="margin-top:10px;">
+                    <b>Project:</b> I have deployed a 2-tier Flask application (Flask + MySQL) on AWS EC2 using Docker.  
+                    I used Docker Compose to manage both containers with volumes and a custom network.  
+                    The source code is hosted on GitHub, and Jenkins is integrated to set up a CI/CD pipeline for automated deployment.
+                </p>
+            </div>
+
+            <div class="messages">
+                {% for message in messages %}
+                    <p>{{ message[0] }}</p>
+                {% endfor %}
+            </div>
+
+            <form id="messageForm">
+                <input type="text" name="new_message" placeholder="Type your message..." required>
+                <input type="submit" value="Send">
+            </form>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $("#messageForm").on("submit", function(event) {
+                event.preventDefault();
+                let messageInput = $("input[name='new_message']");
+                let message = messageInput.val().trim();
+
+                if (message === "") {
+                    alert("Message cannot be empty!");
+                    return;
+                }
+
+                $.ajax({
+                    url: "/submit",
+                    type: "POST",
+                    data: { new_message: message },
+                    success: function(response) {
+                        if (response && response.message) {
+                            $(".messages").append("<p>" + response.message + "</p>");
+                            messageInput.val("");
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("AJAX Error:", status, error);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
